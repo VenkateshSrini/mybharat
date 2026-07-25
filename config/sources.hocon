@@ -1,0 +1,38 @@
+sources {
+  worldbank {
+    type = "rest_json"
+    base_url = "https://api.worldbank.org/v2"
+    docs_url = "https://datahelpdesk.worldbank.org/knowledgebase/articles/889392-about-the-indicators-api-documentation"
+    auth = "none"
+    call_pattern = "{base_url}/country/{iso3}/indicator/{code}?format=json&per_page=20000"
+    display_name = "World Bank Indicators API (WDI)"
+  }
+  who_gho {
+    type = "odata"
+    base_url = "https://ghoapi.azureedge.net/api"
+    docs_url = "https://www.who.int/data/gho/info/gho-odata-api"
+    auth = "none"
+    call_pattern = "{base_url}/{code}?$filter=SpatialDim eq '{iso3}'"
+    display_name = "WHO Global Health Observatory"
+  }
+  owid {
+    type = "csv"
+    base_url = "https://ourworldindata.org/grapher"
+    docs_url = "https://docs.owid.io/projects/etl/api/chart-api/"
+    auth = "none"
+    call_pattern = "{base_url}/{slug}.csv"
+    metadata_pattern = "{base_url}/{slug}.metadata.json"
+    display_name = "Our World in Data"
+  }
+}
+
+# Domains a restricted web-search tool is allowed to return results from.
+# This list is the Prompt-2 chatbot's allowlist too — defined once, here, so
+# "which sources do we trust" has exactly one answer across the whole app.
+trusted_web_domains = [
+  "worldbank.org", "imf.org", "un.org", "undp.org", "who.int", "unesco.org",
+  "oecd.org", "weforum.org", "transparency.org", "rsf.org", "oxfordinsights.com",
+  "worldjusticeproject.org", "itu.int", "wipo.int", "startupblink.com",
+  "epi.yale.edu", "germanwatch.org", "iqair.com", "numbeo.com",
+  "ourworldindata.org"
+]

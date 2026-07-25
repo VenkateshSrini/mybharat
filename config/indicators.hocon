@@ -1,0 +1,320 @@
+indicators {
+
+  # ── Economy (8) ────────────────────────────────────────────────────────────
+  gdp_growth {
+    label = "GDP Growth Rate"
+    category = "economy"
+    unit = "%"
+    source = "worldbank"
+    source_code = "NY.GDP.MKTP.KD.ZG"
+    higher_is_better = true
+  }
+  gdp_per_capita {
+    label = "GDP per Capita"
+    category = "economy"
+    unit = "USD"
+    source = "worldbank"
+    source_code = "NY.GDP.PCAP.CD"
+    higher_is_better = true
+  }
+  gdp_total {
+    label = "GDP (Total)"
+    category = "economy"
+    unit = "USD"
+    source = "worldbank"
+    source_code = "NY.GDP.MKTP.CD"
+    higher_is_better = true
+  }
+  inflation {
+    label = "Inflation (CPI)"
+    category = "economy"
+    unit = "%"
+    source = "worldbank"
+    source_code = "FP.CPI.TOTL.ZG"
+    higher_is_better = false
+  }
+  unemployment {
+    label = "Unemployment Rate"
+    category = "economy"
+    unit = "%"
+    source = "worldbank"
+    source_code = "SL.UEM.TOTL.ZS"
+    higher_is_better = false
+  }
+  public_debt {
+    label = "Public Debt (% of GDP)"
+    category = "economy"
+    unit = "% of GDP"
+    source = "worldbank"
+    source_code = "GC.DOD.TOTL.GD.ZS"
+    higher_is_better = false
+  }
+  fdi {
+    label = "Foreign Direct Investment"
+    category = "economy"
+    unit = "% of GDP"
+    source = "worldbank"
+    source_code = "BX.KLT.DINV.WD.GD.ZS"
+    higher_is_better = true
+  }
+  gni_per_capita {
+    label = "GNI per Capita"
+    category = "economy"
+    unit = "USD"
+    source = "worldbank"
+    source_code = "NY.GNP.PCAP.CD"
+    higher_is_better = true
+  }
+
+  # ── Society (6) ────────────────────────────────────────────────────────────
+  population_growth {
+    label = "Population Growth Rate"
+    category = "society"
+    unit = "%"
+    source = "worldbank"
+    source_code = "SP.POP.GROW"
+    higher_is_better = null
+  }
+  urbanization {
+    label = "Urbanization Rate"
+    category = "society"
+    unit = "%"
+    source = "worldbank"
+    source_code = "SP.URB.TOTL.IN.ZS"
+    higher_is_better = null
+  }
+  gini {
+    label = "Gini Coefficient"
+    category = "society"
+    unit = "index (0-100)"
+    source = "worldbank"
+    source_code = "SI.POV.GINI"
+    higher_is_better = false
+  }
+  fertility_rate {
+    label = "Fertility Rate"
+    category = "society"
+    unit = "births per woman"
+    source = "worldbank"
+    source_code = "SP.DYN.TFRT.IN"
+    higher_is_better = null
+  }
+  happiness_index {
+    label = "Happiness Index (Cantril Ladder)"
+    category = "society"
+    unit = "score (0-10)"
+    source = "owid"
+    source_slug = "happiness-cantril-ladder"
+    higher_is_better = true
+  }
+  hdi {
+    label = "Human Development Index"
+    category = "society"
+    unit = "index (0-1)"
+    source = "owid"
+    source_slug = "human-development-index"
+    higher_is_better = true
+  }
+
+  # ── Healthcare (9) ─────────────────────────────────────────────────────────
+  life_expectancy_wb {
+    label = "Life Expectancy at Birth"
+    category = "healthcare"
+    unit = "years"
+    source = "worldbank"
+    source_code = "SP.DYN.LE00.IN"
+    higher_is_better = true
+  }
+  life_expectancy_who {
+    label = "Life Expectancy at Birth (WHO)"
+    category = "healthcare"
+    unit = "years"
+    source = "who_gho"
+    source_code = "WHOSIS_000001"
+    higher_is_better = true
+  }
+  under5_mortality {
+    label = "Under-5 Mortality Rate"
+    category = "healthcare"
+    unit = "per 1,000 live births"
+    source = "worldbank"
+    source_code = "SH.DYN.MORT"
+    higher_is_better = false
+  }
+  maternal_mortality {
+    label = "Maternal Mortality Ratio"
+    category = "healthcare"
+    unit = "per 100,000 live births"
+    source = "worldbank"
+    source_code = "SH.STA.MMRT"
+    higher_is_better = false
+  }
+  physicians {
+    label = "Physicians Density"
+    category = "healthcare"
+    unit = "per 1,000 people"
+    source = "worldbank"
+    source_code = "SH.MED.PHYS.ZS"
+    higher_is_better = true
+  }
+  hospital_beds {
+    label = "Hospital Beds"
+    category = "healthcare"
+    unit = "per 1,000 people"
+    source = "worldbank"
+    source_code = "SH.MED.BEDS.ZS"
+    higher_is_better = true
+  }
+  uhc_index {
+    label = "UHC Service Coverage Index"
+    category = "healthcare"
+    unit = "index (0-100)"
+    source = "who_gho"
+    source_code = "UHC_INDEX_REPORTED"
+    higher_is_better = true
+  }
+  health_expenditure {
+    label = "Health Expenditure (% of GDP)"
+    category = "healthcare"
+    unit = "% of GDP"
+    source = "worldbank"
+    source_code = "SH.XPD.CHEX.GD.ZS"
+    higher_is_better = true
+  }
+  safe_water {
+    label = "Access to Safe Drinking Water"
+    category = "healthcare"
+    unit = "% of population"
+    source = "worldbank"
+    source_code = "SH.H2O.SMDW.ZS"
+    higher_is_better = true
+  }
+
+  # ── Education (3) ──────────────────────────────────────────────────────────
+  literacy {
+    label = "Adult Literacy Rate"
+    category = "education"
+    unit = "%"
+    source = "worldbank"
+    source_code = "SE.ADT.LITR.ZS"
+    higher_is_better = true
+  }
+  primary_enrollment {
+    label = "Primary School Net Enrollment"
+    category = "education"
+    unit = "%"
+    source = "worldbank"
+    source_code = "SE.PRM.NENR"
+    higher_is_better = true
+  }
+  rd_expenditure {
+    label = "R&D Expenditure (% of GDP)"
+    category = "education"
+    unit = "% of GDP"
+    source = "worldbank"
+    source_code = "GB.XPD.RSDV.GD.ZS"
+    higher_is_better = true
+  }
+
+  # ── Environment (5) ────────────────────────────────────────────────────────
+  co2_per_capita_wb {
+    label = "CO2 Emissions per Capita (WB)"
+    category = "environment"
+    unit = "metric tons"
+    source = "worldbank"
+    source_code = "EN.ATM.CO2E.PC"
+    higher_is_better = false
+  }
+  co2_emissions {
+    label = "CO2 Emissions per Capita (OWID)"
+    category = "environment"
+    unit = "tonnes"
+    source = "owid"
+    source_slug = "co-emissions-per-capita"
+    higher_is_better = false
+  }
+  forest_cover {
+    label = "Forest Area"
+    category = "environment"
+    unit = "% of land area"
+    source = "worldbank"
+    source_code = "AG.LND.FRST.ZS"
+    higher_is_better = true
+  }
+  renewable_energy {
+    label = "Renewable Energy Share"
+    category = "environment"
+    unit = "%"
+    source = "worldbank"
+    source_code = "EG.FEC.RNEW.ZS"
+    higher_is_better = true
+  }
+  electricity_access {
+    label = "Access to Electricity"
+    category = "environment"
+    unit = "% of population"
+    source = "worldbank"
+    source_code = "EG.ELC.ACCS.ZS"
+    higher_is_better = true
+  }
+
+  # ── Governance (2) ─────────────────────────────────────────────────────────
+  corruption_index {
+    label = "Corruption Perceptions Index"
+    category = "governance"
+    unit = "score (0-100)"
+    source = "owid"
+    source_slug = "ti-corruption-perception-index"
+    higher_is_better = true
+  }
+  democracy_index {
+    label = "Electoral Democracy Index (V-Dem)"
+    category = "governance"
+    unit = "score (0-1)"
+    source = "owid"
+    source_slug = "electoral-democracy"
+    higher_is_better = true
+  }
+
+  # ── Technology (3) ─────────────────────────────────────────────────────────
+  internet_penetration {
+    label = "Internet Users"
+    category = "technology"
+    unit = "% of population"
+    source = "worldbank"
+    source_code = "IT.NET.USER.ZS"
+    higher_is_better = true
+  }
+  mobile_subscriptions {
+    label = "Mobile Phone Subscriptions"
+    category = "technology"
+    unit = "per 100 people"
+    source = "worldbank"
+    source_code = "IT.CEL.SETS.P2"
+    higher_is_better = true
+  }
+  patents {
+    label = "Patent Applications (Residents)"
+    category = "technology"
+    unit = "count"
+    source = "worldbank"
+    source_code = "IP.PAT.RESD"
+    higher_is_better = true
+  }
+
+  # ── Equality (1) ───────────────────────────────────────────────────────────
+  gender_gap_index {
+    label = "Women in Parliament"
+    category = "equality"
+    unit = "% of seats"
+    source = "worldbank"
+    source_code = "SG.GEN.PARL.ZS"
+    higher_is_better = true
+  }
+
+}
+
+countries {
+  default_focus = "IND"
+  comparison_defaults = ["IND", "CHN", "USA", "BRA", "GBR"]
+}
