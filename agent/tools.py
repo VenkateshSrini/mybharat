@@ -167,7 +167,8 @@ def search_indicators(query: str) -> list[dict]:
     for ind_id, cfg in _IND_CFG.items():
         label = cfg.get("label", "").lower()
         category = cfg.get("category", "").lower()
-        aliases = " ".join(str(v) for v in cfg.get("aliases", [])).lower() if cfg.get("aliases") else ""
+        _aliases_list = cfg.get("aliases", []) or []
+        aliases = " ".join(str(v) for v in _aliases_list).lower()
 
         score = 0
         if q in ind_id.lower():

@@ -9,15 +9,19 @@ from typing import Any, Optional
 
 import httpx
 
-from ui.api_client import API_BASE_URL, _TIMEOUT
+from ui.api_client import API_BASE_URL
 
 logger = logging.getLogger(__name__)
+
+# LLM-backed endpoints can take significantly longer than regular API calls.
+# Use a generous read timeout while keeping a short connect timeout.
+_AGENT_TIMEOUT = httpx.Timeout(connect=5.0, read=120.0, write=10.0, pool=5.0)
 
 
 def _post(path: str, payload: dict) -> Optional[Any]:
     url = f"{API_BASE_URL}{path}"
     try:
-        resp = httpx.post(url, json=payload, timeout=_TIMEOUT)
+        resp = httpx.post(url, json=payload, timeout=_AGENT_TIMEOUT)
         resp.raise_for_status()
         return resp.json()
     except Exception as exc:
@@ -28,7 +32,7 @@ def _post(path: str, payload: dict) -> Optional[Any]:
 def _get(path: str, params: Optional[dict] = None) -> Optional[Any]:
     url = f"{API_BASE_URL}{path}"
     try:
-        resp = httpx.get(url, params=params, timeout=_TIMEOUT)
+        resp = httpx.get(url, params=params, timeout=_AGENT_TIMEOUT)
         resp.raise_for_status()
         return resp.json()
     except Exception as exc:
