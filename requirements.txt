@@ -7,4 +7,11 @@ pyhocon>=0.3.60
 httpx>=0.27.0
 pydantic>=2.5.0
 pytest>=8.0.0
-httpx>=0.27.0
+numpy>=1.26.0
+# Phase 2 — AI agent layer
+agent-framework>=1.12.0
+# Anthropic provider is still preview; install with --pre flag
+agent-framework-anthropic
+python-dotenv>=1.0.0
+# Web search for restricted_web_search tool (Tavily supports include_domains)
+tavily-python>=0.3.0

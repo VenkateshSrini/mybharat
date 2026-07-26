@@ -74,3 +74,52 @@ class RefreshSummary(BaseModel):
     total: int
     started_at: str
     finished_at: str
+
+
+# ── Chat / agent schemas ───────────────────────────────────────────────────────
+
+class ChatRequest(BaseModel):
+    session_id: str
+    message: str
+
+
+class ChatResponse(BaseModel):
+    session_id: str
+    answer: str
+    sources: list[dict]   # [{source_name, source_url, source_type, retrieved_at}]
+    grounded: bool        # False → answer was replaced by SAFE_REFUSAL
+
+
+class NLSearchRequest(BaseModel):
+    query: str
+    country_iso3: str = "IND"
+
+
+class NLSearchResponse(BaseModel):
+    indicator_id: Optional[str]
+    label: Optional[str]
+    matched: bool
+    observation: Optional[ObservationOut]
+    history: list[ObservationOut]
+
+
+class ReportCardResponse(BaseModel):
+    category: str
+    iso3: str
+    narrative: str
+    observations: list[ObservationOut]
+    generated_at: str
+
+
+class PredictionResponse(BaseModel):
+    indicator_id: str
+    iso3: str
+    last_known_year: int
+    last_known_value: float
+    predicted_year: int
+    predicted_value: float
+    method: str
+    narrative: str
+    source_name: str
+    source_url: str
+

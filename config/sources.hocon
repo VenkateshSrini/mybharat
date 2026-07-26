@@ -36,3 +36,12 @@ trusted_web_domains = [
   "epi.yale.edu", "germanwatch.org", "iqair.com", "numbeo.com",
   "ourworldindata.org"
 ]
+
+# Additional news domains for the "explain ranking change" feature only.
+# These are NOT added to trusted_web_domains so the core data-fetching
+# allowlist stays exactly as tight as the challenge brief requires.
+trusted_news_domains = [
+  "reuters.com", "bbc.com", "thehindu.com", "economictimes.indiatimes.com",
+  "hindustantimes.com", "livemint.com", "businessstandard.com",
+  "timesofindia.indiatimes.com", "theguardian.com", "apnews.com"
+]
