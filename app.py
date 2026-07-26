@@ -7,6 +7,12 @@ Architecture:
   - Initialises the SQLite snapshot on first boot so the Space works
     immediately even if outbound network is slow/blocked
 """
+# load_dotenv MUST be called before any other import that reads os.environ.
+# override=False means Docker -e / --env-file values already in os.environ
+# are never overwritten — .env only fills in variables that are absent.
+from dotenv import load_dotenv
+load_dotenv(override=False)
+
 import logging
 import warnings
 import os
@@ -21,6 +27,7 @@ from ui.dashboard import build_dashboard_tab
 from ui.compare import build_compare_tab
 from ui.worldmap import build_worldmap_tab
 from ui.explorer import build_explorer_tab, build_sources_section
+from ui.chatbot import build_chatbot_tab
 
 logging.basicConfig(
     level=logging.INFO,
@@ -46,7 +53,7 @@ init_db()
 _HEADER_HTML = """
 <div class="page-header">
   <h1>🌍 My Bharat</h1>
-  <p>A global progress dashboard for India — Phase 1 &nbsp;|&nbsp;
+  <p>A global progress dashboard for India — Phase 2 with AI Agent &nbsp;|&nbsp;
      Real data, verified sources, full attribution</p>
 </div>
 """
@@ -74,6 +81,9 @@ with warnings.catch_warnings():
 
             with gr.Tab("🔍 Explorer & Trends"):
                 build_explorer_tab()
+
+            with gr.Tab("🤖 AI Chatbot"):
+                build_chatbot_tab()
 
             with gr.Tab("📄 Data Sources"):
                 build_sources_section()
